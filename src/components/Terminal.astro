@@ -1,0 +1,44 @@
+---
+export interface Props {
+  lines?: Array<{
+    type: 'prompt' | 'output' | 'code';
+    content: string;
+  }>;
+  showCursor?: boolean;
+}
+
+const { lines = [], showCursor = false } = Astro.props;
+---
+
+<div class="bg-black border border-border p-6 font-mono text-sm">
+  <div class="text-text-dim text-xs mb-4 pb-2 border-b border-border">
+    terminal
+  </div>
+  
+  {lines.map((line) => (
+    <div class="mb-2">
+      {line.type === 'prompt' && (
+        <div>
+          <span class="text-accent">&gt;</span> {line.content}
+        </div>
+      )}
+      {line.type === 'output' && (
+        <div class="text-text-primary ml-4 opacity-90">
+          {line.content}
+        </div>
+      )}
+      {line.type === 'code' && (
+        <div class="text-text-code">
+          {line.content}
+        </div>
+      )}
+    </div>
+  ))}
+  
+  {showCursor && (
+    <div class="mt-2">
+      <span class="text-accent">&gt;</span>
+      <span class="inline-block w-2.5 h-5 bg-accent animate-blink align-text-bottom"></span>
+    </div>
+  )}
+</div>

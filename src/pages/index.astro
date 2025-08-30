@@ -1,16 +1,112 @@
 ---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Terminal from '@components/Terminal.astro';
+import { experiences } from '@data/experience';
 
+const terminalLines = [
+  { type: 'prompt' as const, content: 'git log --oneline' },
+  { type: 'code' as const, content: '3b4f2a1 windfall: voice trading agent with ai' },
+  { type: 'code' as const, content: '8d9c5e2 eddy: uniswap v2 defi pools - $3m tvl' },
+  { type: 'code' as const, content: '1a2b3c4 peakflo: 40% performance optimization' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="portfolio"
+  description="full-stack engineer passionate about ai & blockchain. building innovative solutions at the intersection of technology."
+>
+  <div class="max-w-7xl mx-auto px-4 lg:px-8">
+    <div class="min-h-[calc(100vh-4rem)] flex flex-col justify-center">
+      <!-- Hero Section -->
+      <div class="grid lg:grid-cols-[35%_1fr] gap-0 border border-border">
+        <!-- Left Panel -->
+        <div class="bg-darker/95 lg:border-r border-border p-8 flex flex-col justify-between min-h-[600px]">
+          <div>
+            <div class="border-b border-border pb-4 mb-8">
+              <h1 class="text-3xl font-semibold text-accent mb-2 tracking-wide">
+                shwetabh niket
+              </h1>
+            </div>
+            
+            <div class="space-y-1">
+              <div class="text-accent">&gt; whoami</div>
+              <div class="text-text-primary ml-4 opacity-90">full-stack engineer</div>
+              <div class="text-text-primary ml-4 opacity-90">cs + physics major</div>
+              <div class="text-text-primary ml-4 opacity-90">bits pilani '26</div>
+            </div>
+            
+            <div class="flex flex-col gap-3 mt-8">
+              <a href="/work" class="px-6 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-dark hover:pl-8 transition-all text-left">
+                [view projects]
+              </a>
+              <a href="/resume.pdf" download class="px-6 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-dark hover:pl-8 transition-all text-left">
+                [download resume]
+              </a>
+              <a href="/contact" class="px-6 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-dark hover:pl-8 transition-all text-left">
+                [get in touch]
+              </a>
+            </div>
+          </div>
+          
+          <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-accent"></div>
+            <div class="w-3 h-3 rounded-full bg-text-dim"></div>
+            <div class="w-3 h-3 rounded-full bg-text-code"></div>
+            <div class="w-3 h-3 rounded-full bg-text-primary"></div>
+          </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="bg-dark/95 flex flex-col">
+          <!-- Code Editor -->
+          <div class="flex-1 p-8 overflow-auto">
+            <div class="space-y-1 text-sm">
+              <div><span class="line-number">1</span><span class="code-comment">// current activity</span></div>
+              <div><span class="line-number">2</span><span class="code-keyword">const</span> <span class="code-variable">status</span> = <span class="code-bracket">{</span></div>
+              <div><span class="line-number">3</span>  <span class="code-object-key">role</span>: <span class="code-string">"full-stack engineer"</span>,</div>
+              <div><span class="line-number">4</span>  <span class="code-object-key">focus</span>: <span class="code-string">"ai + blockchain"</span>,</div>
+              <div><span class="line-number">5</span>  <span class="code-object-key">building</span>: <span class="code-string">"voice trading agent"</span>,</div>
+              <div><span class="line-number">6</span>  <span class="code-object-key">technologies</span>: <span class="code-bracket">[</span></div>
+              <div><span class="line-number">7</span>    <span class="code-string">"typescript"</span>, <span class="code-string">"react"</span>, <span class="code-string">"web3"</span>,</div>
+              <div><span class="line-number">8</span>    <span class="code-string">"three.js"</span>, <span class="code-string">"redis"</span>, <span class="code-string">"cairo"</span></div>
+              <div><span class="line-number">9</span>  <span class="code-bracket">]</span>,</div>
+              <div><span class="line-number">10</span>  <span class="code-object-key">currentcompany</span>: <span class="code-string">"windfall research"</span>,</div>
+              <div><span class="line-number">11</span>  <span class="code-object-key">achievements</span>: <span class="code-bracket">{</span></div>
+              <div><span class="line-number">12</span>    <span class="code-object-key">apireduction</span>: <span class="code-string">"90%"</span>,</div>
+              <div><span class="line-number">13</span>    <span class="code-object-key">orderprocessing</span>: <span class="code-string">"&lt;3 seconds"</span>,</div>
+              <div><span class="line-number">14</span>    <span class="code-object-key">hackathonwins</span>: <span class="code-number">2</span>,</div>
+              <div><span class="line-number">15</span>    <span class="code-object-key">totalprize</span>: <span class="code-string">"$13,500 usd"</span></div>
+              <div><span class="line-number">16</span>  <span class="code-bracket">}</span></div>
+              <div><span class="line-number">17</span><span class="code-bracket">}</span></div>
+            </div>
+          </div>
+          
+          <!-- Terminal Section -->
+          <div class="border-t border-border">
+            <Terminal lines={terminalLines} showCursor={true} />
+          </div>
+        </div>
+      </div>
+      
+      <!-- Timeline Section -->
+      <div class="bg-darker/95 border border-border border-t-0 px-8 py-4">
+        <div class="flex items-center gap-8 overflow-x-auto">
+          {experiences.map((exp, index) => (
+            <div class="flex items-center">
+              <span class="text-text-dim text-sm mr-2">'{exp.year.slice(2)}</span>
+              <div class="relative group">
+                <div class="w-2.5 h-2.5 bg-accent rounded-full cursor-pointer transition-all group-hover:scale-150 group-hover:bg-white group-hover:shadow-[0_0_15px_#ffb3ba]"></div>
+                <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-accent text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                  {exp.company.split(' ')[0]}
+                </div>
+              </div>
+              {index < experiences.length - 1 && (
+                <div class="w-20 h-0.5 bg-border ml-4"></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SkillBar from '@components/SkillBar.astro';
+import { experiences } from '@data/experience';
+import { skills } from '@data/skills';
+
+const languageSkills = skills.filter(s => s.category === 'language' || s.category === 'framework').slice(0, 5);
+const toolSkills = skills.filter(s => s.category === 'tool' || s.category === 'domain').slice(0, 5);
+---
+
+<BaseLayout
+  title="about"
+  description="full-stack engineer & physics major at bits pilani, passionate about ai, blockchain, and building innovative solutions."
+>
+  <div class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
+    <h1 class="text-4xl font-semibold text-accent mb-12 pb-4 border-b border-border">about</h1>
+    
+    <!-- Intro Section -->
+    <div class="grid md:grid-cols-[200px_1fr] gap-12 mb-16">
+      <div class="w-48 h-48 bg-gradient-to-br from-accent to-accent-hover flex items-center justify-center">
+        <img src="/assets/shwetabh-avatar.png" alt="shwetabh niket" class="w-full h-full object-cover" />
+      </div>
+      
+      <div class="pt-4">
+        <h2 class="text-2xl text-accent mb-4">&gt; hello, i'm shwetabh</h2>
+        <p class="text-text-secondary leading-relaxed mb-4">
+          full-stack engineer & physics major at bits pilani
+        </p>
+        <p class="text-text-secondary leading-relaxed mb-4">
+          i'm passionate about building innovative solutions at the intersection of ai and blockchain. 
+          currently working on voice-first trading agents that make crypto accessible through natural language.
+          with experience across web performance, defi protocols, and ai systems, i enjoy tackling complex 
+          technical challenges and creating impactful products.
+        </p>
+        <p class="text-text-secondary leading-relaxed">
+          hackathon enthusiast with $13,500+ in prizes | open source contributor | always learning
+        </p>
+      </div>
+    </div>
+    
+    <!-- Journey Timeline -->
+    <div class="mb-16">
+      <h2 class="text-2xl text-accent mb-8 flex items-center">
+        journey & experience
+        <span class="flex-1 h-px bg-border ml-4"></span>
+      </h2>
+      
+      <div class="relative pl-12">
+        <div class="absolute left-2.5 top-0 bottom-0 w-0.5 bg-border"></div>
+        
+        {experiences.map((exp, index) => (
+          <div class="relative mb-12 opacity-0 -translate-x-5 animate-slide-up" style={`animation-delay: ${index * 0.1}s; animation-fill-mode: forwards;`}>
+            <div class="absolute -left-[43px] top-1.5 w-4 h-4 bg-accent rounded-full border-[3px] border-dark z-10"></div>
+            <div class="text-xl text-accent font-semibold mb-2">{exp.year}</div>
+            <div class="text-text-primary font-medium mb-2">{exp.company} - {exp.role}</div>
+            {exp.description.map(desc => (
+              <p class="text-text-secondary mb-1">• {desc}</p>
+            ))}
+            <div class="mt-2 flex flex-wrap gap-2">
+              {exp.technologies.map(tech => (
+                <span class="px-3 py-1 bg-accent/10 border border-accent text-accent text-sm">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    
+    <!-- Skills Matrix -->
+    <div class="mb-16">
+      <h2 class="text-2xl text-accent mb-8 flex items-center">
+        skills matrix
+        <span class="flex-1 h-px bg-border ml-4"></span>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-xl text-accent mb-6">languages & frameworks</h3>
+          {languageSkills.map(skill => (
+            <SkillBar name={skill.name} level={skill.level} />
+          ))}
+        </div>
+        
+        <div>
+          <h3 class="text-xl text-accent mb-6">tools & domains</h3>
+          {toolSkills.map(skill => (
+            <SkillBar name={skill.name} level={skill.level} />
+          ))}
+        </div>
+      </div>
+      
+      <!-- Radar Chart SVG -->
+      <div class="flex justify-center mt-12">
+        <svg class="w-96 h-96" viewBox="0 0 400 400">
+          <!-- Grid -->
+          <g stroke="#1a1a1a" fill="none">
+            <polygon points="200,50 350,150 350,250 200,350 50,250 50,150" />
+            <polygon points="200,100 300,150 300,250 200,300 100,250 100,150" />
+            <polygon points="200,150 250,175 250,225 200,250 150,225 150,175" />
+          </g>
+          
+          <!-- Skills polygon -->
+          <polygon points="200,70 320,140 330,240 200,320 80,240 70,140" 
+                   fill="rgba(255, 179, 186, 0.2)" 
+                   stroke="#ffb3ba" 
+                   stroke-width="2" />
+          
+          <!-- Labels -->
+          <text x="200" y="40" text-anchor="middle" fill="#ffb3ba" font-size="12" class="lowercase">frontend</text>
+          <text x="360" y="150" text-anchor="start" fill="#ffb3ba" font-size="12" class="lowercase">backend</text>
+          <text x="360" y="250" text-anchor="start" fill="#ffb3ba" font-size="12" class="lowercase">devops</text>
+          <text x="200" y="370" text-anchor="middle" fill="#ffb3ba" font-size="12" class="lowercase">ai/ml</text>
+          <text x="40" y="250" text-anchor="end" fill="#ffb3ba" font-size="12" class="lowercase">blockchain</text>
+          <text x="40" y="150" text-anchor="end" fill="#ffb3ba" font-size="12" class="lowercase">mobile</text>
+        </svg>
+      </div>
+    </div>
+    
+    <!-- Actions -->
+    <div class="flex flex-wrap gap-4">
+      <a href="/resume.pdf" download class="px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-dark hover:-translate-y-0.5 transition-all">
+        [download resume]
+      </a>
+      <a href="https://github.com/shwetabhniket" target="_blank" class="px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-dark hover:-translate-y-0.5 transition-all">
+        [view github stats]
+      </a>
+      <a href="/certifications" class="px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-dark hover:-translate-y-0.5 transition-all">
+        [view certifications]
+      </a>
+    </div>
+  </div>
+</BaseLayout>

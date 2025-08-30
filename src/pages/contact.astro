@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+const socialLinks = [
+  { platform: 'github', url: 'https://github.com/shwetabhniket', handle: '@shwetabhniket' },
+  { platform: 'linkedin', url: 'https://linkedin.com/in/shwetabhniket', handle: 'shwetabhniket' },
+  { platform: 'twitter', url: 'https://twitter.com/shwetabhniket', handle: '@shwetabhniket' },
+  { platform: 'email', url: 'mailto:shwetabh@example.com', handle: 'shwetabh@example.com' },
+];
+---
+
+<BaseLayout
+  title="contact"
+  description="get in touch - let's build something amazing together."
+>
+  <div class="max-w-6xl mx-auto px-4 lg:px-8 py-12 min-h-[calc(100vh-8rem)] flex items-center">
+    <div class="w-full">
+      <h1 class="text-4xl font-semibold text-accent mb-12 pb-4 border-b border-border">get in touch</h1>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Terminal Form -->
+        <div class="bg-black border border-border p-8 relative">
+          <div class="text-text-dim text-xs mb-8 pb-4 border-b border-border">
+            terminal
+          </div>
+          
+          <form id="contact-form" class="space-y-6">
+            <div>
+              <label class="text-accent block mb-2">
+                &gt; name
+              </label>
+              <input 
+                type="text" 
+                name="name"
+                required
+                class="w-full px-4 py-3 bg-dark border border-border text-text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_2px_rgba(255,179,186,0.1)] transition-all"
+                placeholder="your name"
+              />
+            </div>
+            
+            <div>
+              <label class="text-accent block mb-2">
+                &gt; email
+              </label>
+              <input 
+                type="email" 
+                name="email"
+                required
+                class="w-full px-4 py-3 bg-dark border border-border text-text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_2px_rgba(255,179,186,0.1)] transition-all"
+                placeholder="your.email@example.com"
+              />
+            </div>
+            
+            <div>
+              <label class="text-accent block mb-2">
+                &gt; subject
+              </label>
+              <input 
+                type="text" 
+                name="subject"
+                required
+                class="w-full px-4 py-3 bg-dark border border-border text-text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_2px_rgba(255,179,186,0.1)] transition-all"
+                placeholder="project collaboration"
+              />
+            </div>
+            
+            <div>
+              <label class="text-accent block mb-2">
+                &gt; message
+              </label>
+              <textarea 
+                name="message"
+                rows="6"
+                required
+                class="w-full px-4 py-3 bg-dark border border-border text-text-primary focus:outline-none focus:border-accent focus:shadow-[0_0_0_2px_rgba(255,179,186,0.1)] transition-all resize-none"
+                placeholder="tell me about your project..."
+              ></textarea>
+            </div>
+            
+            <button 
+              type="submit"
+              class="w-full px-6 py-3 bg-transparent border border-accent text-accent hover:bg-accent hover:text-dark transition-all"
+            >
+              [send message]
+            </button>
+          </form>
+          
+          <div id="terminal-output" class="mt-6 hidden">
+            <div class="text-accent">&gt; sending message...</div>
+            <div class="text-text-primary ml-4 opacity-90">message sent successfully!</div>
+          </div>
+        </div>
+        
+        <!-- Contact Info -->
+        <div>
+          <div class="mb-12">
+            <h2 class="text-2xl text-accent mb-6">let's collaborate</h2>
+            <p class="text-text-secondary leading-relaxed mb-4">
+              i'm always interested in hearing about new projects and opportunities. 
+              whether you have a question or just want to say hi, feel free to reach out!
+            </p>
+            <p class="text-text-secondary leading-relaxed">
+              currently available for freelance work and open source collaborations.
+            </p>
+          </div>
+          
+          <!-- Response Time -->
+          <div class="p-6 bg-darker/50 border border-border mb-8">
+            <div class="text-accent mb-2">average response time</div>
+            <div class="text-text-primary text-2xl font-semibold">&lt; 24 hours</div>
+            <div class="text-text-dim text-sm mt-2">usually respond within a few hours</div>
+          </div>
+          
+          <!-- Social Links -->
+          <div>
+            <h3 class="text-xl text-accent mb-4">connect with me</h3>
+            <div class="space-y-3">
+              {socialLinks.map(link => (
+                <a 
+                  href={link.url}
+                  target={link.platform !== 'email' ? '_blank' : undefined}
+                  class="flex items-center justify-between p-4 border border-border hover:border-accent hover:bg-accent/5 transition-all group"
+                >
+                  <span class="text-text-muted group-hover:text-accent transition-colors">
+                    [{link.platform}]
+                  </span>
+                  <span class="text-text-secondary">
+                    {link.handle}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const output = document.getElementById('terminal-output');
+    
+    if (form && output) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Show terminal output
+        output.classList.remove('hidden');
+        
+        // Here you would normally send the form data to a server
+        // For now, we'll just show a success message
+        setTimeout(() => {
+          form.reset();
+          setTimeout(() => {
+            output.classList.add('hidden');
+          }, 3000);
+        }, 1000);
+      });
+    }
+  </script>
+</BaseLayout>

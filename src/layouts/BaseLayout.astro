@@ -1,0 +1,122 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SEOHead from '@components/SEOHead.astro';
+import Navigation from '@components/Navigation.astro';
+import '@styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <SEOHead {title} {description} {image} />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen overflow-x-hidden relative">
+    <canvas id="particles-canvas" class="fixed top-0 left-0 w-full h-full z-0 opacity-30"></canvas>
+    <Navigation />
+    <main transition:animate="slide" class="relative z-10">
+      <slot />
+    </main>
+    
+    <script>
+      // Particle animation script
+      const canvas = document.getElementById('particles-canvas') as HTMLCanvasElement;
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          
+          const particles: any[] = [];
+          const particleCount = 50;
+          
+          class Particle {
+            x: number;
+            y: number;
+            size: number;
+            speedX: number;
+            speedY: number;
+            opacity: number;
+            
+            constructor() {
+              this.x = Math.random() * canvas.width;
+              this.y = Math.random() * canvas.height;
+              this.size = Math.random() * 2;
+              this.speedX = Math.random() * 0.5 - 0.25;
+              this.speedY = Math.random() * 0.5 - 0.25;
+              this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            
+            update() {
+              this.x += this.speedX;
+              this.y += this.speedY;
+              
+              if (this.x > canvas.width) this.x = 0;
+              if (this.x < 0) this.x = canvas.width;
+              if (this.y > canvas.height) this.y = 0;
+              if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+              ctx!.fillStyle = `rgba(255, 179, 186, ${this.opacity})`;
+              ctx!.beginPath();
+              ctx!.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+              ctx!.fill();
+            }
+          }
+          
+          function init() {
+            for (let i = 0; i < particleCount; i++) {
+              particles.push(new Particle());
+            }
+          }
+          
+          function animate() {
+            ctx!.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+              particle.update();
+              particle.draw();
+            });
+            
+            // Draw connections
+            particles.forEach((particle, index) => {
+              for (let j = index + 1; j < particles.length; j++) {
+                const dx = particles[j].x - particle.x;
+                const dy = particles[j].y - particle.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 100) {
+                  ctx!.strokeStyle = `rgba(255, 179, 186, ${0.1 * (1 - distance / 100)})`;
+                  ctx!.lineWidth = 0.5;
+                  ctx!.beginPath();
+                  ctx!.moveTo(particle.x, particle.y);
+                  ctx!.lineTo(particles[j].x, particles[j].y);
+                  ctx!.stroke();
+                }
+              }
+            });
+            
+            requestAnimationFrame(animate);
+          }
+          
+          window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+          });
+          
+          init();
+          animate();
+        }
+      }
+    </script>
+  </body>
+</html>

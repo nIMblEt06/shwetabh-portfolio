@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply lowercase;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-dark text-text-primary font-mono antialiased;
+  }
+  
+  ::selection {
+    @apply bg-accent text-dark;
+  }
+  
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border hover:bg-accent rounded;
+  }
+}
+
+@layer components {
+  .line-number {
+    @apply text-[#333333] mr-4 select-none;
+  }
+  
+  .terminal-prompt {
+    @apply text-accent;
+  }
+  
+  .terminal-output {
+    @apply text-text-primary ml-4 opacity-90;
+  }
+  
+  .code-comment {
+    @apply text-text-dim italic;
+  }
+  
+  .code-keyword {
+    @apply text-accent font-medium;
+  }
+  
+  .code-string {
+    @apply text-text-secondary;
+  }
+  
+  .code-function {
+    @apply text-text-primary font-medium;
+  }
+  
+  .code-variable {
+    @apply text-[#aaaaaa];
+  }
+  
+  .code-object-key {
+    @apply text-accent;
+  }
+  
+  .code-bracket {
+    @apply text-text-primary;
+  }
+  
+  .code-number {
+    @apply text-accent;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 {
+    animation-delay: 0.1s;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 0.3s;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 0.5s;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+}

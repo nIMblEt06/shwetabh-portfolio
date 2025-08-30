@@ -1,0 +1,23 @@
+---
+export interface Props {
+  name: string;
+  level: number;
+}
+
+const { name, level } = Astro.props;
+---
+
+<div class="mb-4">
+  <div class="flex justify-between mb-2">
+    <span class="text-text-secondary">{name}</span>
+    <span class="text-text-secondary">{level}%</span>
+  </div>
+  <div class="h-2 bg-border relative overflow-hidden">
+    <div 
+      class="h-full bg-gradient-to-r from-accent to-accent-hover animate-fill-bar relative"
+      style={`--skill-level: ${level}%`}
+    >
+      <div class="absolute top-0 right-0 bottom-0 w-12 bg-gradient-to-r from-transparent to-white/30 animate-shine"></div>
+    </div>
+  </div>
+</div>

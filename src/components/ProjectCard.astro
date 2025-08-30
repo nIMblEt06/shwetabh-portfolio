@@ -1,0 +1,64 @@
+---
+import type { Project } from '../types';
+
+export interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<div 
+  class="bg-[#0f0f0f] border border-border p-6 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-[0_10px_30px_rgba(255,179,186,0.1)] opacity-0 translate-y-5 animate-slide-up relative overflow-hidden group"
+  style={`animation-delay: ${index * 0.1}s; animation-fill-mode: forwards;`}
+>
+  <!-- Scan line animation -->
+  <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent -translate-x-full group-hover:animate-scan"></div>
+  
+  <!-- Preview area -->
+  <div class="h-48 bg-gradient-to-br from-dark to-border border border-border mb-4 flex items-center justify-center relative overflow-hidden">
+    <span class="text-[#333] text-sm">[{project.category}]</span>
+  </div>
+  
+  <!-- Content -->
+  <h3 class="text-xl text-accent font-semibold mb-2">{project.title}</h3>
+  <p class="text-text-secondary leading-relaxed mb-4 min-h-[3rem]">
+    {project.description}
+  </p>
+  
+  <!-- Stats -->
+  {project.metrics && (
+    <div class="flex gap-4 mb-4 text-text-dim text-sm">
+      {Object.entries(project.metrics).slice(0, 2).map(([key, value]) => (
+        <span>{key}: <span class="text-accent">{value}</span></span>
+      ))}
+    </div>
+  )}
+  
+  <!-- Technologies -->
+  <div class="flex flex-wrap gap-2 mb-4">
+    {project.technologies.map(tech => (
+      <span class="px-2 py-1 bg-accent/10 border border-accent/50 text-accent text-xs">
+        {tech}
+      </span>
+    ))}
+  </div>
+  
+  <!-- Actions -->
+  <div class="flex gap-3">
+    {project.github && (
+      <a href={project.github} target="_blank" class="text-text-muted hover:text-accent transition-colors text-sm">
+        [github]
+      </a>
+    )}
+    {project.live && (
+      <a href={project.live} target="_blank" class="text-text-muted hover:text-accent transition-colors text-sm">
+        [live]
+      </a>
+    )}
+    <button class="text-text-muted hover:text-accent transition-colors text-sm ml-auto">
+      [view details]
+    </button>
+  </div>
+</div>
